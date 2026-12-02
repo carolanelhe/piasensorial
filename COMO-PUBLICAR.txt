@@ -1,0 +1,81 @@
+PIÁ SENSORIAL — PRIMEIRA VERSÃO DO SITE
+
+Esta pasta contém uma página estática em HTML, CSS e JavaScript, sem dependências e sem build.
+Escopo: apresentação da marca e catálogo dos bastões brancos de 4,5 g a R$ 40.
+Não é checkout, não cria pedidos e não armazena dados de clientes. Os botões abrem uma conversa por e-mail; se configurado, passam a abrir WhatsApp.
+
+PUBLICAR NO CLOUDFLARE PAGES
+Opção A — upload direto:
+1. Workers & Pages > criar um projeto Pages > upload de arquivos/Upload assets.
+2. Nome sugerido: pia-sensorial.
+3. Envie esta pasta ou o ZIP. O index.html deve estar na raiz do conteúdo enviado.
+4. Publique e confira no endereço pages.dev retornado.
+5. No projeto, adicione piasensorial.com em Custom domains e siga as instruções de DNS.
+6. Preserve os registros de e-mail existentes (MX, SPF, DKIM e DMARC). Se trocar nameservers, copie os registros necessários antes da mudança.
+
+Opção B — GitHub + Pages (para atualização contínua):
+1. Crie um repositório exclusivo, por exemplo pia-site, na sua conta atual.
+2. Adicione todo o conteúdo desta pasta na raiz do repositório.
+3. No Cloudflare Pages, conecte apenas esse repositório; escolha framework None.
+4. Não é necessário comando de build. Diretório de saída: a raiz do projeto ("." quando solicitado).
+5. Cada atualização na branch de produção gera uma nova publicação.
+Use GitHub para guardar código, não GitHub Pages para hospedar esta loja.
+Escolha a forma de publicação antes de criar o projeto: mudar de upload direto para integração Git pode exigir um novo projeto Pages.
+
+EDITAR PRODUTOS E PREÇOS
+Textos, preços e perfis ficam em index.html, na seção id="fragrancias". A oferta é "Preço especial de lançamento da Coleção 1", R$ 40 cada, sem preço anterior ou prazo inventado.
+As quatro cores ficam em styles.css nas regras .quiet, .safe, .comfort e .focus.
+Ao mudar preços, revise também hero, FAQ, metadados e mensagens de app.js.
+
+CONTATO
+O contato atual é contato@piasensorial.com.
+Para usar WhatsApp, preencha whatsapp em config.js com o número comercial (país e DDD, só dígitos).
+Com whatsapp vazio, o contato continua por e-mail.
+As mensagens são apenas preparadas no aplicativo do visitante, nunca enviadas automaticamente.
+
+VÍDEO
+Vídeo de apresentação incorporado: https://youtu.be/XVRmV2sp6TQ. Player YouTube em modo de privacidade avançada, sem reprodução automática, nas versões PT/EN. Link alternativo para abrir no YouTube. Verificar reprodução após publicar (o YouTube pode restringir players em arquivos file://).
+MP4: copie o arquivo para assets/apresentacao.mp4 e defina videoSrc: 'assets/apresentacao.mp4' em config.js.
+Alternativa: videoSrc pode receber uma URL HTTPS de vídeo.
+YouTube/Vimeo: deixe videoSrc vazio e preencha videoEmbed com URL de incorporação.
+Ex.: https://www.youtube-nocookie.com/embed/ID_DO_VIDEO
+Prioridade: videoSrc > videoEmbed. Não há reprodução automática.
+Cloudflare Pages limita cada arquivo a 25 MiB; acima disso, use vídeo externo ou armazenamento próprio como R2.
+Não coloque vídeos grandes no GitHub: prefira hospedar o vídeo fora do repositório.
+
+FONTES E CONTEÚDO
+- Atualizações das criadoras de 29/11/2026: linha branca de 4,5 g, quatro fragrâncias e R$ 40; descrições e sensações fornecidas pelo usuário.
+- História da Carol enviada na conversa: sonho, caixa de amostras, bilhete com passarinho e origem do nome no piar.
+- Logo enviado em "Preto e Branco Moderno Impressões e Cópias Documento A4.png".
+- Foto real dos quatro brancos enviada em "WhatsApp Image 2026-11-23 at 19.23.37.jpeg".
+- Não foram usadas as imagens geradas com rótulos coloridos de caixa aplicados incorretamente nos bastões.
+- As notas individuais do PDF antigo não foram tratadas como atuais: a página usa os perfis olfativos confirmados mais recentes.
+- Não incluímos bambu, Luz ou Encanto nesta primeira página, conforme pedido.
+- Não afirmamos duração de seis horas, segurança universal para peles sensíveis, efeito terapêutico ou composição ainda não reconfirmada.
+- Atualização comercial: assets/colecao-lancamento.webp, quiet.webp, safe.webp, comfort.webp e focus.webp são simulações de estúdio geradas por IA com base nos rótulos reais dos brancos. Microtextos podem variar. Revisar embalagem e substituir pelas fotos finais antes de aprovar a divulgação pública. MINI TESTE foi preservado conforme a arte real fornecida.
+
+CONTAS E CRESCIMENTO
+Pode manter a conta atual e criar projeto/repositório separado. Não é necessário um login novo apenas porque haverá vendas.
+Na futura loja, planeje separadamente: pagamentos, pedidos, estoque, dados, permissões e custos.
+Workers e serviços de dados têm cotas que podem ser compartilhadas na conta; revise antes de ativar backend.
+Não use o repositório como banco de dados de clientes e não coloque senhas de e-mail ou chaves de pagamento nos arquivos públicos do site.
+
+VERIFICAÇÃO
+Arquivos e caminhos locais conferidos; sintaxe JavaScript conferida.
+A prévia HTTP local foi bloqueada pelo sandbox; pedido de rede interrompido. Revisão visual em navegador e reprodução de vídeo real não executadas.
+Nenhuma publicação ou alteração de domínio/GitHub foi realizada.
+
+INSTAGRAM
+Instagram confirmado: @piasensorial. Link ativo nas versões em português e inglês.
+
+FOTOS
+Cada produto agora tem foto própria e ampliação por clique. Substitua assets/quiet.webp, safe.webp, comfort.webp e focus.webp mantendo nomes para trocar fotos sem alterar HTML. Imagem principal em assets/colecao-lancamento.webp.
+
+IDIOMAS
+Português: index.html. Inglês: en.html. Ambos usam os mesmos CSS, JavaScript e imagens. Seleção PT/EN com bandeiras no topo, por links reais (funciona sem JavaScript). Português é a entrada padrão. Não há tradução automática do navegador: a tradução editorial está no próprio HTML.
+Edite os dois HTMLs ao mudar produtos, descrições ou preços. app.js localiza mensagens de contato, Instagram e acessibilidade de fotos conforme html lang.
+Preços continuam em reais (BRL) e vendas no Brasil em ambos os idiomas. Rótulos e logo são imagens originais, sem alteração de idioma. O vídeo, quando enviado, precisará de legendas em inglês se essa experiência também for desejada.
+Verificações adicionais: correspondência de links e assets nas duas páginas, traduções de todos os segmentos de texto, mensagens de contato em PT/EN via email/WhatsApp e mensagens de erro de vídeo. Revisão visual no navegador permanece pendente.
+
+ATUALIZAÇÃO DO VÍDEO
+O link enviado foi configurado em videoEmbed em config.js. A reprodução e as permissões de incorporação ainda precisam ser verificadas no site publicado; a consulta automatizada ao YouTube não retornou o vídeo. A tradução da página não muda o áudio; para legendas em inglês, adicionar as legendas no YouTube Studio.
